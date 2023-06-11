@@ -1,0 +1,15 @@
+{% extends 'admin/base_site.html' %}
+{% load static shop %}
+{% block title %}Doanh thu {{ year }}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-style.css' %}">{% endblock %}
+{% block content %}
+<h1>Doanh thu theo tháng, năm {{ year }}</h1>
+<form class="year" method="get"><label for="year">Năm</label>
+    <select id="year" name="year" onchange="this.form.submit()">{% for y in years %}<option{% if y == year %} selected{% endif %}>{{ y }}</option>{% endfor %}</select>
+</form>
+<p class="year-total"><strong>{{ total|money }}</strong> từ {{ count }} đơn hàng</p>
+<ol class="chart">
+    {% for m in months %}<li><span>Tháng {{ m.month }}</span><i><b style="width:{{ m.percent }}%"></b></i><span class="value">{% if m.value %}{{ m.value|money }}{% else %}0{% endif %}</span></li>{% endfor %}
+</ol>
+<p class="shop-links"><a href="{% url 'home' %}">Về trang chủ</a><a href="{% url 'modes' %}">Đến trang quản lý</a></p>
+{% endblock %}

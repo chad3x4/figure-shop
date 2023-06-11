@@ -1,0 +1,7 @@
+{% load shop %}<li class="card">
+    <a href="{% url 'figure_detail' figure.id %}">
+        <span class="cover"><img src="{% thumb figure.cover size|default:480 %}" alt="" loading="lazy"></span>
+        <span class="name">{{ figure.name }}</span>
+        <span class="price">{{ figure.price|money }}{% if figure.in_stock <= 3 %} <small>còn {{ figure.in_stock }}</small>{% endif %}</span>
+    </a>
+</li>

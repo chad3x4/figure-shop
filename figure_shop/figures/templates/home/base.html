@@ -1,0 +1,70 @@
+{% load static %}<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Figure Shop - cửa hàng đồ chơi mô hình chính hãng">
+    <title>{% block title %}Trang chủ{% endblock %} | Figure Shop</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'assets/favicon.svg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Saira+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<a class="skip" href="#content">Đến nội dung chính</a>
+<header class="site-header">
+    <div class="wrap bar">
+        <a class="brand" href="{% url 'home' %}"><img src="{% static 'assets/favicon.svg' %}" alt="" width="36" height="36">Figure Shop</a>
+        <nav aria-label="Menu chính">
+            {% with here=request.resolver_match.url_name %}
+            <a href="{% url 'home' %}"{% if here == 'home' %} aria-current="page"{% endif %}>Trang chủ</a>
+            <a href="{% url 'figures' %}"{% if here == 'figures' or here == 'figure_search' or here == 'figure_detail' %} aria-current="page"{% endif %}>Sản phẩm</a>
+            {% if user.is_authenticated %}<a href="{% url 'orders' %}"{% if here == 'orders' or here == 'order_detail' %} aria-current="page"{% endif %}>Đơn hàng</a>{% endif %}
+            <a href="{% url 'notifications' %}"{% if here == 'notifications' or here == 'notification_detail' %} aria-current="page"{% endif %}>Thông báo</a>
+            <a href="{% url 'about' %}"{% if here == 'about' %} aria-current="page"{% endif %}>Liên hệ</a>
+            {% endwith %}
+        </nav>
+        <form class="search" action="{% url 'figure_search' %}" method="get" role="search">
+            <input type="search" name="keyword" value="{{ keyword }}" placeholder="Tìm sản phẩm" aria-label="Tìm sản phẩm">
+            <button type="submit" aria-label="Tìm kiếm"><svg class="icon"><use href="{% static 'assets/icons.svg' %}#search"/></svg></button>
+        </form>
+        <div class="account">
+            {% if user.is_authenticated %}
+            <a class="icon-link" href="{% url 'cart' %}" aria-label="Giỏ hàng, {{ cart_count }} sản phẩm">
+                <svg class="icon"><use href="{% static 'assets/icons.svg' %}#cart"/></svg>
+                {% if cart_count %}<span class="badge">{{ cart_count }}</span>{% endif %}
+            </a>
+            <details class="menu">
+                <summary><svg class="icon"><use href="{% static 'assets/icons.svg' %}#user"/></svg><span class="username">{{ user.username }}</span></summary>
+                <div class="menu-pane">
+                    <a href="{% url 'orders' %}">Đơn hàng của tôi</a>
+                    {% if user.is_staff %}<a href="{% url 'modes' %}">Quản lý trang web</a>{% endif %}
+                    {% if user.is_superuser %}<a href="{% url 'statistics' %}">Xem doanh thu</a>{% endif %}
+                    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit">Đăng xuất</button></form>
+                </div>
+            </details>
+            {% else %}
+            <a class="button small" href="{% url 'signin' %}">Đăng nhập</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+{% if messages %}
+<div class="wrap messages" role="status">
+    {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<main id="content">{% block main %}<div class="wrap page">{% block content %}{% endblock %}</div>{% endblock %}</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div><strong class="brand">Figure Shop</strong><p>Đồ chơi mô hình chính hãng.</p></div>
+        <div><p>{{ shop.address }}</p><p>Điện thoại: <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a></p></div>
+        <div class="links"><a href="{% url 'figures' %}">Sản phẩm</a><a href="{% url 'notifications' %}">Thông báo</a><a href="{% url 'about' %}">Liên hệ</a></div>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends 'home/base.html' %}
+{% load shop static %}
+{% block title %}Giỏ hàng{% endblock %}
+{% block content %}
+<h1>Giỏ hàng</h1>
+{% if lines %}
+<div class="split">
+    <ul class="lines cart-lines">
+        {% for line in lines %}
+        <li>
+            {% include 'home/line.html' %}
+            <form class="quantity" action="{% url 'cart_update' line.figure_id %}" method="post">
+                {% csrf_token %}
+                <input type="number" name="quantity" value="{{ line.quantity }}" min="1" max="{{ line.figure.in_stock }}" aria-label="Số lượng {{ line.figure.name }}" onchange="this.form.requestSubmit()">
+                <noscript><button class="button small">Đổi</button></noscript>
+            </form>
+            <strong class="line-total">{{ line.total|money }}</strong>
+            <form action="{% url 'cart_update' line.figure_id %}" method="post">
+                {% csrf_token %}<input type="hidden" name="quantity" value="0">
+                <button class="icon-button" type="submit" aria-label="Xoá {{ line.figure.name }}"><svg class="icon"><use href="{% static 'assets/icons.svg' %}#trash"/></svg></button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    <aside class="summary">
+        <p class="total"><span>Tổng thanh toán</span><strong>{{ total|money }}</strong></p>
+        <a class="button accent" href="{% url 'purchase' %}">Thanh toán</a>
+        <a href="{% url 'figures' %}">Tiếp tục mua hàng</a>
+    </aside>
+</div>
+{% else %}
+<div class="empty"><p>Bạn chưa thêm sản phẩm nào.</p><a class="button" href="{% url 'figures' %}">Xem sản phẩm</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,2 @@
+{% load shop %}<img src="{% thumb line.figure.cover 240 %}" alt="">
+<div class="line-info"><a href="{% url 'figure_detail' line.figure_id %}">{{ line.figure.name }}</a><span class="muted">{{ line.figure.price|money }}</span></div>

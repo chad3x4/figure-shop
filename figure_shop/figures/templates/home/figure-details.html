@@ -1,0 +1,28 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block title %}{{ figure.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'figures' %}">Sản phẩm</a> / {{ figure.name }}</p>
+<article class="product">
+    <div class="cover"><img src="{% thumb figure.cover 1000 %}" alt="{{ figure.name }}"></div>
+    <div class="info">
+        <h1>{{ figure.name }}</h1>
+        <p class="price">{{ figure.price|money }}</p>
+        {% if figure.in_stock > 0 %}
+        <p class="stock">Còn {{ figure.in_stock }} sản phẩm</p>
+        {% if user.is_authenticated %}
+        <form class="buy" action="{% url 'cart_add' figure.id %}" method="post">
+            {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+            <label for="quantity">Số lượng</label>
+            <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ figure.in_stock }}">
+            <button class="button accent" type="submit">Thêm vào giỏ</button>
+        </form>
+        {% else %}
+        <a class="button accent" href="{% url 'signin' %}?next={{ request.path|urlencode }}">Đăng nhập để đặt mua</a>
+        {% endif %}
+        {% else %}<p class="stock out">Tạm hết hàng</p>{% endif %}
+        <section class="rich"><h2>Thông tin sản phẩm</h2>{{ figure.description|safe }}</section>
+    </div>
+</article>
+{% if others %}<section class="more"><h2>Sản phẩm khác</h2><ul class="grid">{% for figure in others %}{% include 'home/item.html' %}{% endfor %}</ul></section>{% endif %}
+{% endblock %}

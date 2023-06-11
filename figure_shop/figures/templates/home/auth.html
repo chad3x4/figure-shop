@@ -1,0 +1,8 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block main %}
+<div class="auth">
+    <img src="{% thumb 'assets/home-cover.JPG' 1280 %}" alt="">
+    <div class="auth-form">{% block form %}{% endblock %}</div>
+</div>
+{% endblock %}

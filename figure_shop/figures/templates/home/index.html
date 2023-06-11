@@ -1,0 +1,81 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block main %}
+<div class="home">
+<section class="hero">
+    <img src="{% thumb 'assets/home-cover.JPG' 1280 %}" alt="Mô hình Gundam với đôi cánh xanh đang cầm kiếm" width="1280" height="960" fetchpriority="high">
+    <div class="wrap">
+        <h1>Mô hình chính hãng để sưu tầm</h1>
+        <p>{% if user.is_authenticated %}Chào {% firstof user.get_full_name user.username %}, những mẫu mới về đang chờ bạn.{% else %}Gundam, Evangelion, One Piece, Pokémon và LEGO.{% endif %}</p>
+        <a class="button accent" href="{% url 'figures' %}">Xem sản phẩm</a>
+    </div>
+</section>
+
+<section class="wrap band">
+    <div class="heading"><h2>Hàng mới về</h2><a href="{% url 'figures' %}">Xem tất cả sản phẩm</a></div>
+    {% if figures %}
+    <ul class="arrivals">{% for figure in figures %}{% if forloop.first %}{% include 'home/item.html' with size=1000 %}{% else %}{% include 'home/item.html' %}{% endif %}{% endfor %}</ul>
+    {% else %}<p>Cửa hàng đang cập nhật sản phẩm, bạn quay lại sau nhé.</p>{% endif %}
+</section>
+
+{% if series %}
+<section class="wrap band">
+    <h2>Bạn sưu tầm dòng nào?</h2>
+    <ul class="series">
+        {% for keyword, label, image in series %}
+        <li><a href="{% url 'figure_search' %}?keyword={{ keyword|urlencode }}"><img src="{% thumb image 1000 %}" alt="" loading="lazy"><span>{{ label }}</span></a></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if has_eva %}
+<section class="lineup">
+    <div class="frame"><img src="{% thumb 'inserted/2023/07/22/eva-new-arrivals.jpg' 1600 %}" alt="Bốn mẫu Evangelion đứng cạnh nhau" loading="lazy"></div>
+    <div class="wrap">
+        <div><h2>Đứng cạnh nhau mới đẹp</h2><p>Các mẫu Evangelion cùng dòng Real Grade, chọn một mẫu hoặc gom đủ bộ.</p></div>
+        <a class="button accent" href="{% url 'figure_search' %}?keyword=eva">Xem Evangelion</a>
+    </div>
+</section>
+{% endif %}
+
+{% if affordable %}
+<section class="wrap band affordable">
+    <div><h2>Dưới 1 triệu đồng</h2><p>Dễ chọn khi mới bắt đầu sưu tầm hoặc cần một món quà.</p><a href="{% url 'figures' %}?sort=price">Xem theo giá tăng dần</a></div>
+    <ul class="price-list">
+        {% for figure in affordable %}
+        <li><a href="{% url 'figure_detail' figure.id %}"><span class="cover"><img src="{% thumb figure.cover 240 %}" alt="" loading="lazy"></span><span><span class="name">{{ figure.name }}</span><span class="price">{{ figure.price|money }}</span></span></a></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="ordering">
+    <div class="wrap band">
+        <h2>Đặt hàng thế nào?</h2>
+        <ol>
+            <li><strong>Chọn mẫu</strong><p>Đăng nhập rồi thêm sản phẩm vào giỏ.</p></li>
+            <li><strong>Điền nơi nhận</strong><p>Ghi tên người nhận và địa chỉ giao hàng.</p></li>
+            <li><strong>Chọn cách trả tiền</strong><p>Trả khi nhận hàng hoặc chuyển khoản Vietcombank, rồi theo dõi đơn trong mục Đơn hàng.</p></li>
+        </ol>
+    </div>
+</section>
+
+{% if notifications %}
+<section class="wrap band news">
+    <div><h2>Tin từ cửa hàng</h2><a href="{% url 'notifications' %}">Xem tất cả thông báo</a></div>
+    {% include 'home/notification-list.html' %}
+</section>
+{% endif %}
+
+<section class="visit">
+    <img src="{% thumb 'inserted/2023/07/21/shop.jpg' 1200 %}" alt="Kệ trưng bày mô hình" loading="lazy">
+    <div>
+        <h2>Ghé xem tận mắt</h2>
+        <p>{{ shop.address }}</p>
+        <p>Gọi <a href="tel:{{ shop.phone }}">{{ shop.phone }}</a></p>
+        <a class="button" href="{% url 'about' %}">Xem thông tin liên hệ</a>
+    </div>
+</section>
+</div>
+{% endblock %}

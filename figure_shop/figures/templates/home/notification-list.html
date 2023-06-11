@@ -1,0 +1,5 @@
+<ul class="rows">
+    {% for notification in notifications %}
+    <li><a href="{% url 'notification_detail' notification.id %}"><strong>{{ notification.name }}</strong><time class="muted" datetime="{{ notification.created_date|date:'c' }}">{{ notification.created_date|date:"d/m/Y" }}</time></a></li>
+    {% endfor %}
+</ul>

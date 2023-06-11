@@ -1,0 +1,17 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block title %}Đơn hàng{% endblock %}
+{% block content %}
+<h1>Đơn hàng của bạn</h1>
+{% if orders %}
+<ul class="rows">
+    {% for order in orders %}
+    <li><a href="{% url 'order_detail' order.id %}">
+        <span><strong>{{ order }}</strong><span class="muted">{{ order.created_date|date:"d/m/Y H:i" }}, {{ order.items|default:0 }} sản phẩm</span></span>
+        <span class="status">{{ order.status }}</span>
+        <strong class="price">{{ order.total_payment|money }}</strong>
+    </a></li>
+    {% endfor %}
+</ul>
+{% else %}<div class="empty"><p>Bạn chưa có đơn hàng nào.</p><a class="button" href="{% url 'figures' %}">Xem sản phẩm</a></div>{% endif %}
+{% endblock %}

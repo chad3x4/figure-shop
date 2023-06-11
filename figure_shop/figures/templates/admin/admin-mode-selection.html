@@ -1,0 +1,14 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+{% block title %}Quản lý cửa hàng{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-style.css' %}">{% endblock %}
+{% block content %}
+<h1>Bạn muốn quản lý gì?</h1>
+<ul class="modes">
+    <li><a href="{% url 'admin:figures_figure_changelist' %}"><strong>Sản phẩm</strong>Thêm, sửa giá, tồn kho và mô tả</a></li>
+    <li><a href="{% url 'admin:figures_order_changelist' %}"><strong>Đơn hàng</strong>Xem đơn khách đã đặt</a></li>
+    <li><a href="{% url 'admin:figures_notification_changelist' %}"><strong>Thông báo</strong>Đăng tin mới lên cửa hàng</a></li>
+    <li><a href="{% url 'admin:figures_user_changelist' %}"><strong>Người dùng</strong>Xem tài khoản và phân quyền</a></li>
+</ul>
+<p class="shop-links"><a href="{% url 'home' %}">Về trang chủ</a>{% if user.is_superuser %}<a href="{% url 'statistics' %}">Xem doanh thu</a>{% endif %}</p>
+{% endblock %}

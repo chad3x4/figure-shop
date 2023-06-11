@@ -1,0 +1,6 @@
+{% extends 'home/base.html' %}
+{% block title %}{{ notification.name }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'notifications' %}">Thông báo</a> / {{ notification.created_date|date:"d/m/Y" }}</p>
+<article class="article"><h1>{{ notification.name }}</h1><div class="rich">{{ notification.content|safe }}</div></article>
+{% endblock %}

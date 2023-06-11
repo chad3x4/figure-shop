@@ -1,0 +1,23 @@
+{% extends 'home/auth.html' %}
+{% block title %}Đăng ký{% endblock %}
+{% block form %}
+<h1>Đăng ký</h1>
+{% if errors %}<div class="message error" role="alert">{% for error in errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+<form class="fields" action="{% url 'create_user' %}" method="post">
+    {% csrf_token %}
+    <div class="pair">
+        <div><label for="fname">Họ</label><input id="fname" name="fname" value="{{ data.fname }}" autocomplete="family-name"></div>
+        <div><label for="lname">Tên</label><input id="lname" name="lname" value="{{ data.lname }}" autocomplete="given-name"></div>
+    </div>
+    <label for="mail">E-mail</label>
+    <input id="mail" type="email" name="mail" value="{{ data.mail }}" autocomplete="email">
+    <label for="username">Tên đăng nhập</label>
+    <input id="username" name="username" value="{{ data.username }}" maxlength="150" autocomplete="username" required>
+    <label for="password">Mật khẩu (ít nhất 8 ký tự)</label>
+    <input id="password" type="password" name="password" minlength="8" autocomplete="new-password" required>
+    <label for="cfpassword">Nhập lại mật khẩu</label>
+    <input id="cfpassword" type="password" name="cfpassword" autocomplete="new-password" required>
+    <button class="button accent" type="submit">Đăng ký</button>
+</form>
+<p>Đã có tài khoản? <a href="{% url 'signin' %}">Đăng nhập</a></p>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block title %}Thanh toán{% endblock %}
+{% block content %}
+<h1>Thanh toán đơn hàng</h1>
+<form class="split" action="{% url 'create_order' %}" method="post">
+    {% csrf_token %}
+    <div class="fields">
+        <label for="receiver-name">Họ và tên người nhận</label>
+        <input id="receiver-name" name="receiver-name" value="{{ user.get_full_name }}" maxlength="50" autocomplete="name" required>
+        <label for="to-address">Địa chỉ nhận hàng</label>
+        <input id="to-address" name="to-address" placeholder="Số nhà, đường, phường, thành phố" maxlength="255" autocomplete="street-address" required>
+        <fieldset>
+            <legend>Phương thức thanh toán</legend>
+            {% for value, label in payments %}
+            <label class="choice"><input type="radio" name="payment-mode" value="{{ value }}"{% if forloop.first %} checked{% endif %}> {{ label }}</label>
+            {% endfor %}
+        </fieldset>
+    </div>
+    <aside class="summary">
+        <h2>Đơn hàng gồm</h2>
+        <ul class="lines compact">{% for line in lines %}<li>{% include 'home/line.html' %}<span>x{{ line.quantity }}</span></li>{% endfor %}</ul>
+        <p class="total"><span>Tổng thanh toán</span><strong>{{ total|money }}</strong></p>
+        <button class="button accent" type="submit">Đặt hàng</button>
+        <a href="{% url 'cart' %}">Quay lại giỏ hàng</a>
+    </aside>
+</form>
+{% endblock %}

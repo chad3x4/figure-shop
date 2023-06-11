@@ -1,0 +1,6 @@
+{% extends 'home/base.html' %}
+{% block title %}Thông báo{% endblock %}
+{% block content %}
+<h1>Thông báo mới nhất</h1>
+{% if notifications %}{% include 'home/notification-list.html' %}{% else %}<p class="empty">Chưa có thông báo nào.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'home/base.html' %}
+{% load shop %}
+{% block title %}{{ order }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{% url 'orders' %}">Đơn hàng</a> / #{{ order.id }}</p>
+<h1>{{ order }}</h1>
+{% if steps %}
+<ol class="steps">{% for name in steps %}<li class="{% if forloop.counter <= step %}done{% endif %}"{% if forloop.counter == step %} aria-current="step"{% endif %}>{{ name }}</li>{% endfor %}</ol>
+{% else %}<p class="status">{{ order.status }}</p>{% endif %}
+<div class="split">
+    <ul class="lines">{% for line in lines %}<li>{% include 'home/line.html' %}<span>x{{ line.quantity }}</span></li>{% endfor %}</ul>
+    <aside class="summary">
+        <dl>
+            <dt>Người nhận</dt><dd>{{ order.receiver_name }}</dd>
+            <dt>Địa chỉ</dt><dd>{{ order.to_address }}</dd>
+            <dt>Thanh toán</dt><dd>{{ order.get_payment_method_display }}</dd>
+            <dt>Ngày đặt</dt><dd>{{ order.created_date|date:"d/m/Y H:i" }}</dd>
+        </dl>
+        {% if order.payment_method == 'vcb' and order.status == 'Đang xử lý' %}
+        <p class="bank">Chuyển khoản tới {{ shop.bank }} <strong>{{ shop.bank_account }}</strong>, chủ tài khoản {{ shop.bank_owner }}, nội dung "Don hang {{ order.id }}".</p>
+        {% endif %}
+        <p class="total"><span>Tổng thanh toán</span><strong>{{ order.total_payment|money }}</strong></p>
+    </aside>
+</div>
+{% endblock %}

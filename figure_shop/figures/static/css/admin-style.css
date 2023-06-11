@@ -1,0 +1,17 @@
+#toggle-nav-sidebar { display: none; }
+
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; padding: 0; margin: 24px 0; }
+.modes li { list-style: none; }
+.modes a { display: block; box-sizing: border-box; height: 100%; padding: 20px; border: 1px solid var(--hairline-color); border-radius: 8px; color: var(--body-quiet-color); }
+.modes a:hover { border-color: #1b3fae; text-decoration: none; }
+.modes strong { display: block; margin-bottom: 6px; font-size: 1.25rem; color: var(--body-fg); }
+.shop-links { display: flex; gap: 24px; margin-top: 24px; }
+
+.year { display: flex; align-items: center; gap: 8px; }
+.year-total { margin: 20px 0; }
+.year-total strong { font-size: 1.75rem; }
+.chart { max-width: 860px; padding: 0; }
+.chart li { display: grid; grid-template-columns: 70px minmax(0, 1fr) 125px; align-items: center; gap: 12px; margin: 0 0 8px; list-style: none; }
+.chart i { height: 22px; background: var(--darkened-bg); border-radius: 4px; overflow: hidden; }
+.chart b { display: block; height: 100%; background: #3a62e0; }
+.chart .value { text-align: right; font-variant-numeric: tabular-nums; }
